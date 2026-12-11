@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyMate | Tìm bạn học cùng</title>
+<meta name="description" content="Khảo sát thói quen tự học và đăng ký ghép nhóm StudyMate.">
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#182a24;background:#f2f6f3;--green:#174d3a;--line:#d5e0d8;--muted:#52655c}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid var(--line)}nav{max-width:1100px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}a{color:var(--green);font-weight:650}nav a{text-decoration:none}.brand{font-size:1.23rem;display:flex;align-items:center;gap:10px}.logo{display:grid;place-items:center;background:var(--green);color:white;border-radius:11px;width:36px;height:36px}main{max-width:960px;margin:32px auto;padding:0 20px 48px}.hero{padding:clamp(25px,5vw,48px);color:white;background:#103e30;border-radius:21px}h1{font-size:clamp(2rem,5.2vw,3.45rem);line-height:1.05;margin:13px 0;letter-spacing:-.045em}h2,h3{margin:0 0 12px}p{line-height:1.55}.hero p{max-width:560px;color:#d6e9df;margin-bottom:0}.tag{font-size:.88rem;color:#dcf4e5;background:#ffffff22;border-radius:30px;padding:5px 11px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,33px);margin-top:19px}.muted{color:var(--muted)}fieldset{border:0;padding:0;margin:0 0 24px;min-width:0}legend,label.field{font-weight:650;margin-bottom:8px}label.field{display:block}input,select,textarea,button{font:inherit}input:not([type=radio],[type=checkbox]),select,textarea{width:100%;padding:10px 12px;border:1px solid #b6c8bd;border-radius:9px;background:#fff;color:#182a24}textarea{resize:vertical}input[type=radio],input[type=checkbox]{accent-color:var(--green);width:18px;height:18px;margin:0;flex:none}.pick{display:flex;gap:9px;align-items:center;border:1px solid var(--line);padding:10px 12px;border-radius:10px;cursor:pointer;font-size:.94rem}.pick:has(input:checked){background:#e4f2e8;border-color:#408060}.choices,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}.choices.slots{grid-template-columns:repeat(auto-fit,minmax(126px,1fr))}details{margin:8px 0}summary{cursor:pointer;padding:7px 0;font-weight:650}button,.action{cursor:pointer;border:1px solid var(--green);border-radius:10px;background:var(--green);color:white;padding:10px 15px;font-weight:700;text-decoration:none;display:inline-block}button.secondary{color:var(--green);background:white}button:disabled{opacity:.55;cursor:wait}.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}progress{width:100%;height:8px;accent-color:var(--green);margin:5px 0 23px}.status{min-height:1.4em;color:#a12621}.status.ok{color:var(--green)}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:14px}.filters label{font-size:.9rem}.filters input,.filters select{margin-top:4px}.row{padding:15px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.row p{margin:5px 0}.row select{width:auto;max-width:100%}.group{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0}.group form{margin:10px 0}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.group textarea{margin-top:8px}.small{font-size:.9rem}[hidden]{display:none!important}:focus-visible{outline:3px solid #278557;outline-offset:3px}@media(max-width:600px){main{margin-top:16px;padding-inline:12px}.choices,.cols{grid-template-columns:1fr}nav{padding-inline:12px}}
+</style>
+<header><nav><a class="brand" href="./index.html"><span class="logo" aria-hidden="true">S</span> StudyMate</a><a id="nav" href="?view=quan-tri">Quản trị</a></nav></header>
+<main><p class="muted small">Bản HTML dành cho demo. Dữ liệu chỉ lưu trong trình duyệt này. Khi thử, hãy dùng thông tin liên hệ giả.</p>
+<section id="intro" class="hero"><span class="tag">Thử nghiệm miễn phí</span><h1>Tìm bạn học cùng</h1><p>Chia sẻ thói quen tự học và chọn môn, giờ rảnh, mục tiêu điểm. StudyMate sẽ liên hệ qua Zalo khi có nhóm phù hợp.</p></section>
+<section id="survey" class="card"><div class="bar"><h2 id="section-title" tabindex="-1"></h2><span id="step" class="muted"></span></div><progress id="progress" value="1" max="4" aria-label="Tiến độ khảo sát"></progress><form id="response"><div id="pages"></div><p id="survey-status" class="status" role="status"></p><div class="bar"><button type="button" class="secondary" id="back">Quay lại</button><button type="submit" id="next">Tiếp tục</button></div></form></section>
+<section id="thanks" class="card" hidden tabindex="-1"><h2>Đã ghi nhận phản hồi</h2><p id="thanks-text"></p></section>
+<section id="admin" hidden><div class="hero"><span class="tag">StudyMate</span><h1>Quản lý ghép nhóm</h1><p>Lọc đăng ký, xếp sinh viên vào nhóm và chuẩn bị lời mời học trên Google Meet.</p></div><p id="admin-status" class="status" role="status"></p><div id="admin-content"></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const option = (label, value = label) => '<option value="' + esc(value) + '">' + esc(label) + '</option>';
+const choices = (name, options, multiple = false) => options.map((value) =>
+  '<label class="pick"><input name="' + name + '" value="' + esc(value) + '" type="' + (multiple ? 'checkbox' : 'radio') + '">' + esc(value) + '</label>'
+).join("");
+const config = {"days":["Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy","Chủ nhật"],"times":["08:00–09:00","14:00–15:00","19:00–20:00","20:00–21:00","21:00–22:00"],"subjects":["Toán cao cấp","Xác suất – Thống kê","Kinh tế vi mô","Kinh tế vĩ mô","Nguyên lý kế toán","Tiếng Anh","Tin học","Môn khác"],"goals":["Qua môn","6,5–7,9","8,0–8,9","9,0–10"],"sections":[["Thói quen tự học",[["Bạn hiện là sinh viên năm mấy?",["Năm 1","Năm 2","Năm 3","Năm 4"]],["Trung bình mỗi tuần bạn dành bao nhiêu giờ để tự học?",["Dưới 3 tiếng","3–6 tiếng","6–10 tiếng","Trên 10 tiếng"]],["Bạn thường tự học ở đâu và theo hình thức nào?",["Tự học một mình ở nhà/trọ","Tự học ở thư viện hoặc quán cà phê","Học nhóm trực tiếp","Học nhóm online qua Meet hoặc Discord"]],["Bạn thường trì hoãn hoặc mất tập trung khi học một mình ở mức nào?",["1 – Rất hiếm khi","2","3","4","5 – Xảy ra liên tục"]]]],["Khó khăn khi học",[["Khó khăn lớn nhất khiến bạn khó đạt mục tiêu học tập là gì?",["Dễ mất tập trung bởi điện thoại, mạng xã hội","Không có người đôn đốc, nhắc nhở","Không tìm được bạn cùng trình độ để hỏi bài","Thiếu tài liệu, đề cương ôn tập chất lượng"],2],["Bạn thường tìm bạn học hoặc nhóm ôn thi ở đâu?",["Hỏi bạn thân cùng lớp","Đăng bài lên nhóm Facebook hoặc Confession trường","Tham gia các cộng đồng","Chưa từng tìm vì ngại"],2],["Hạn chế bạn thường gặp khi học chung với bạn bè là gì?",["Lịch rảnh không khớp","Dễ sa đà vào nói chuyện phiếm","Khác mục tiêu điểm số","Người muốn học, người chỉ muốn qua môn","Ngại hỏi vì sợ bị đánh giá"]]]],["Trải nghiệm StudyMate",[["Dịch vụ ghép bạn cùng môn, cùng mục tiêu và trùng giờ cần thiết với bạn ở mức nào?",["1 – Rất không cần thiết","2","3","4","5 – Rất cần thiết"]],["Phong cách học nhóm trực tuyến nào phù hợp với bạn nhất?",["Bật camera và im lặng cùng làm việc","Thảo luận, giảng bài và giải đề cùng nhau","Báo mục tiêu đầu ngày và kết quả cuối ngày qua tin nhắn"]],["Tính năng nào khiến bạn hào hứng nhất?",["Ghép cặp theo tính cách và học lực","Có người điểm danh, nhắc nhở","Kho tài liệu, tóm tắt kiến thức theo môn"]],["Bạn có sẵn sàng chi trả cho gói Cam kết kỷ luật?",["Sẵn sàng","Cân nhắc nếu được dùng thử miễn phí","Chỉ dùng bản miễn phí"]],["Mức giá nào phù hợp cho một tháng hoặc một đợt ôn thi?",["Dưới 20.000 đ","20.000–35.000 đ","35.000–50.000 đ","Trên 50.000 đ"]],["Rào cản lớn nhất khi học cùng người chưa quen là gì?",["Sợ gặp người không nghiêm túc, bỏ giữa chừng","Ngại giao tiếp với người lạ","Lo ngại về bảo mật thông tin cá nhân","Sợ tốn tiền nhưng không hiệu quả"]],["Bạn thường biết đến và tin tưởng dịch vụ sinh viên qua kênh nào?",["Nhóm Facebook sinh viên trường","TikTok","Bạn bè giới thiệu","Instagram"]]]]]};
+const storageKey = "studymate-html-v1";
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,"0")).join("");
+async function api(path, method = "GET", body) {
+  const saved = localStorage.getItem(storageKey);
+  const data = saved ? JSON.parse(saved) : {responses:[],groups:[]};
+  const save = () => localStorage.setItem(storageKey,JSON.stringify(data));
+  if (path === "/api/admin" && method === "GET") return data;
+  if (path === "/api/response") {
+    const joined = body.join === true;
+    if (joined && !body.consent) throw Error("Vui lòng xác nhận đồng ý liên hệ.");
+    const id = newId();
+    data.responses.unshift({id,created:new Date().toISOString(),answers:body.answers,style:body.answers[8][0],
+      person:joined ? body.person.trim() : null,contact:joined ? body.contact.trim() : null,
+      subject:joined ? (body.subject === "Môn khác" ? body.other.trim() : body.subject) : null,
+      goal:joined ? body.goal : null, slots:joined ? body.slots : [], note:joined ? (body.note || "").trim() : null,
+      group_id:null,notified:0});
+    save(); return {id:id.slice(0,8).toUpperCase()};
+  }
+  if (path === "/api/group") {
+    const name = body.name.trim(), meeting = body.meeting.trim(), meet_url = body.meet_url.trim();
+    if (!name || !meeting || (meet_url && !/^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/i.test(meet_url))) {
+      throw Error("Điền tên nhóm, lịch và link Google Meet đúng định dạng nếu đã có.");
+    }
+    const group = {id:body.id || newId(),name,meeting,meet_url};
+    const old = data.groups.find(g=>g.id===group.id);
+    if (old && (old.name !== name || old.meeting !== meeting || old.meet_url !== meet_url)) {
+      data.responses.filter(row=>row.group_id===group.id).forEach(row=>{row.notified=0;});
+    }
+    data.groups = [...data.groups.filter(g=>g.id!==group.id),group].sort((a,b)=>a.name.localeCompare(b.name,"vi"));
+  } else if (path === "/api/assign" || path === "/api/notified") {
+    const row = data.responses.find(r=>r.id===body.id && r.person);
+    if (!row) throw Error("Không tìm thấy đăng ký.");
+    if (path === "/api/assign") {
+      if (body.group_id && !data.groups.some(g=>g.id===body.group_id)) throw Error("Không tìm thấy nhóm.");
+      if (row.group_id !== (body.group_id || null)) row.notified=0;
+      row.group_id=body.group_id || null;
+    } else {
+      if (!data.groups.some(g=>g.id===row.group_id && g.meet_url)) throw Error("Cần thêm link Meet trước.");
+      row.notified=Number(body.notified);
+    }
+  } else throw Error("Không tìm thấy thao tác.");
+  save(); return {ok:true};
+}
+const questions = config.sections.flatMap(section => section[1]);
+const slots = config.days.flatMap(day => config.times.map(time => day + " · " + time));
+const adminMode = new URLSearchParams(location.search).get("view") === "quan-tri";
+function message(id, value, ok = false) {
+  $(id).textContent = value;
+  $(id).classList.toggle("ok", ok);
+}
+
+if (adminMode) {
+  $("intro").hidden = $("survey").hidden = true;
+  $("admin").hidden = false;
+  $("nav").href = location.pathname.split("/").at(-1);
+  $("nav").textContent = "Biểu mẫu";
+  initAdmin();
+} else {
+  initSurvey();
+}
+
+function initSurvey() {
+  const form = $("response");
+  let current = 0, number = 0;
+  const panels = config.sections.map(([, items]) => items.map(([label, options, max]) => {
+    number++;
+    return '<fieldset data-q="' + number + '" data-max="' + (max || 1) + '"><legend>' + number + '. ' + esc(label) + '</legend>' +
+      (max ? '<p class="muted small">Chọn tối đa ' + max + '</p>' : '') +
+      '<div class="choices">' + choices("q" + number, options, Boolean(max)) + '</div></fieldset>';
+  }).join(""));
+  panels.push(
+    '<fieldset data-q="15"><legend>15. Bạn có muốn tham gia thử nghiệm ghép nhóm miễn phí?</legend><div class="choices">' + choices("join", ["Có, mình muốn tham gia","Chưa tham gia"]) + '</div></fieldset>' +
+    '<div id="join-fields" hidden><div class="cols">' +
+    '<label class="field">Tên bạn muốn được gọi<input name="person" maxlength="80" autocomplete="given-name"></label>' +
+    '<label class="field">Số điện thoại hoặc liên kết Zalo<input name="contact" maxlength="120" placeholder="Số điện thoại hoặc https://zalo.me/…"></label>' +
+    '<label class="field">Môn muốn học<select name="subject">' + option("Chọn môn","") + config.subjects.map(x => option(x)).join("") + '</select></label>' +
+    '<label class="field">Mục tiêu điểm môn này<select name="goal">' + option("Chọn mục tiêu","") + config.goals.map(x => option(x)).join("") + '</select></label></div>' +
+    '<label class="field" id="custom-subject" hidden>Tên môn học<input name="other" maxlength="80"></label>' +
+    '<fieldset><legend>Khung giờ bạn có thể học</legend><p class="muted small">Chọn tất cả giờ phù hợp, theo giờ Việt Nam.</p>' +
+    config.days.map(day => '<details><summary>' + day + '</summary><div class="choices slots">' +
+      config.times.map(time => '<label class="pick"><input type="checkbox" name="slots" value="' + esc(day + " · " + time) + '">' + time + '</label>').join("") + '</div></details>').join("") + '</fieldset>' +
+    '<label class="field">Nhu cầu cụ thể (không bắt buộc)<textarea name="note" maxlength="600" rows="3" placeholder="Ví dụ: Mình muốn luyện đề giữa kỳ chương 2."></textarea></label>' +
+    '<label class="pick"><input type="checkbox" name="consent">Mình đồng ý để StudyMate dùng thông tin này để ghép nhóm và gửi lịch học qua Zalo.</label></div>'
+  );
+  $("pages").innerHTML = panels.map(html => "<div class='page' hidden>" + html + "</div>").join("");
+  const pages = [...form.querySelectorAll(".page")];
+  const titles = [...config.sections.map(section => section[0]), "Đăng ký ghép nhóm"];
+  function show(focus = false) {
+    pages.forEach((page, index) => page.hidden = index !== current);
+    $("section-title").textContent = titles[current];
+    $("step").textContent = "Phần " + (current + 1) + "/" + pages.length;
+    $("progress").value = current + 1;
+    $("back").hidden = current === 0;
+    $("next").textContent = current === pages.length - 1 ? "Gửi phản hồi" : "Tiếp tục";
+    message("survey-status", "");
+    if (focus) $("section-title").focus();
+  }
+  form.addEventListener("change", (event) => {
+    const target = event.target;
+    if (target.name === "join") $("join-fields").hidden = target.value !== "Có, mình muốn tham gia";
+    if (target.name === "subject") $("custom-subject").hidden = target.value !== "Môn khác";
+    const question = target.closest("fieldset[data-max='2']");
+    if (question && question.querySelectorAll("input:checked").length > 2) {
+      target.checked = false;
+      message("survey-status","Bạn có thể chọn tối đa hai phương án cho câu này.");
+    }
+    if (target.name === "slots") {
+      const detail = target.closest("details");
+      const count = detail.querySelectorAll("input:checked").length;
+      detail.querySelector("summary").textContent = target.value.split(" · ")[0] + (count ? " · " + count + " giờ đã chọn" : "");
+    }
+  });
+  $("back").onclick = () => { current--; show(true); };
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    for (const field of pages[current].querySelectorAll("fieldset[data-q]")) {
+      if (!field.querySelector("input:checked")) {
+        message("survey-status","Vui lòng trả lời câu " + field.dataset.q + ".");
+        field.querySelector("input").focus();
+        return;
+      }
+    }
+    if (current < pages.length - 1) { current++; show(true); return; }
+    const data = new FormData(form);
+    const entry = Object.fromEntries(data);
+    entry.join = entry.join === "Có, mình muốn tham gia";
+    entry.consent = data.has("consent");
+    entry.slots = data.getAll("slots");
+    entry.answers = questions.map((_, index) => data.getAll("q" + (index + 1)));
+    if (entry.join && (!(entry.person || "").trim() || !(entry.contact || "").trim() || !entry.subject || (entry.subject === "Môn khác" && !(entry.other || "").trim()) || !entry.goal || !entry.slots.length || !entry.consent)) {
+      message("survey-status","Điền tên, Zalo, môn, mục tiêu, ít nhất một khung giờ và xác nhận đồng ý liên hệ.");
+      return;
+    }
+    $("next").disabled = true;
+    try {
+      const result = await api("/api/response", "POST", entry);
+      $("survey").hidden = true;
+      $("thanks").hidden = false;
+      $("thanks-text").textContent = entry.join ? "Mã đăng ký của bạn là " + result.id + ". StudyMate sẽ liên hệ qua Zalo khi có lịch phù hợp." : "Cảm ơn bạn đã chia sẻ về thói quen tự học.";
+      $("thanks").focus();
+    } catch (error) { message("survey-status",error.message); }
+    finally { $("next").disabled = false; }
+  };
+  show();
+}
+
+async function initAdmin() {
+  const container = $("admin-content");
+  const filters = {query:"", subject:"", slot:"", goal:"", status:""};
+  let data;
+  function groupFields(group = {}) {
+    return '<div class="cols"><label class="field">Tên nhóm<input name="name" maxlength="100" required value="' + esc(group.name) + '"></label>' +
+      '<label class="field">Lịch hẹn<input name="meeting" required maxlength="100" placeholder="Thứ tư, 20:00–21:00" value="' + esc(group.meeting) + '"></label></div>' +
+      '<label class="field">Link Google Meet<input type="url" name="meet_url" placeholder="https://meet.google.com/…" value="' + esc(group.meet_url) + '"></label>';
+  }
+  function render() {
+    const registered = data.responses.filter(row => row.person);
+    const subjects = [...new Set(registered.map(row => row.subject))].sort((a,b)=>a.localeCompare(b,"vi"));
+    container.innerHTML = '<section class="card"><h2>Đăng ký ghép nhóm</h2><p class="muted">' + registered.length + ' đăng ký · ' + registered.filter(r => !r.group_id).length + ' chờ ghép · ' + data.groups.length + ' nhóm</p>' +
+      '<div class="filters"><label>Tìm tên, môn hoặc Zalo<input data-filter="query" type="search"></label>' +
+      [["subject","Môn học",subjects],["slot","Khung giờ",slots],["goal","Mục tiêu",config.goals],["status","Trạng thái",["Chờ ghép","Đã ghép","Đã báo Zalo"]]].map(([key,label,items]) => '<label>' + label + '<select data-filter="' + key + '">' + option("Tất cả","") + items.map(x => option(x)).join("") + '</select></label>').join("") +
+      '</div><div id="list"></div></section><section class="card"><h2>Nhóm học</h2><details><summary>Tạo nhóm mới</summary><form data-group-form>' + groupFields() + '<button>Tạo nhóm</button></form></details>' +
+      data.groups.map(group => {
+        const members = registered.filter(row => row.group_id === group.id);
+        return '<article class="group"><h3>' + esc(group.name) + '</h3><p>' + esc(group.meeting) + ' · ' + members.length + ' thành viên</p><p>' + esc(members.map(row => row.person).join(", ")) + '</p>' +
+          '<details><summary>Sửa nhóm và link Meet</summary><form data-group-form data-id="' + group.id + '">' + groupFields(group) + '<button>Lưu nhóm</button></form></details>' +
+          (group.meet_url && members.length ? '<button class="secondary" data-copy="' + group.id + '">Soạn tin nhắn Zalo</button><div data-draft="' + group.id + '" hidden><label class="field">Tin nhắn mời học<textarea rows="4" readonly></textarea></label></div>' : '') + '</article>';
+      }).join("") + '</section><section class="card"><h2>Khảo sát</h2><p class="muted">' + data.responses.length + ' phiếu khảo sát đã gửi, gồm cả người chưa đăng ký ghép nhóm.</p><button class="secondary" id="download">Tải câu trả lời CSV</button></section>';
+    container.querySelectorAll("[data-filter]").forEach(element => element.value = filters[element.dataset.filter]);
+    renderList();
+  }
+  function renderList() {
+    const found = data.responses.filter(row => row.person &&
+      (!filters.query || [row.person,row.subject,row.contact].some(value => value.toLocaleLowerCase("vi").includes(filters.query.trim().toLocaleLowerCase("vi")))) &&
+      (!filters.subject || row.subject === filters.subject) &&
+      (!filters.goal || row.goal === filters.goal) &&
+      (!filters.slot || row.slots.includes(filters.slot)) &&
+      (!filters.status || (row.notified ? "Đã báo Zalo" : row.group_id ? "Đã ghép" : "Chờ ghép") === filters.status));
+    $("list").innerHTML = found.length ? found.map(row => '<article class="row"><div class="bar"><strong>' + esc(row.person) + '</strong><span class="muted small">' + (row.notified ? "Đã báo Zalo" : row.group_id ? "Đã ghép" : "Chờ ghép") + '</span></div><p>' + esc(row.subject) + ' · ' + esc(row.goal) + '</p><p class="muted small">' + esc(row.slots.join(" / ")) + '</p><p class="small">' + esc(row.style) + '</p><p><strong>Zalo</strong> ' + esc(row.contact) + '</p>' + (row.note ? '<p>' + esc(row.note) + '</p>' : '') +
+      '<div class="actions"><label>Nhóm <select data-assign="' + row.id + '">' + option("Chờ ghép","") + data.groups.map(group => option(group.name,group.id)).join("") + '</select></label>' +
+      (row.group_id && data.groups.find(group => group.id === row.group_id)?.meet_url ? '<button class="secondary" data-notify="' + row.id + '">' + (row.notified ? 'Bỏ đánh dấu đã báo' : 'Đánh dấu đã báo Zalo') + '</button>' : '') + '</div></article>').join("") : '<p class="muted">Chưa có đăng ký phù hợp.</p>';
+    $("list").querySelectorAll("[data-assign]").forEach(el => el.value = data.responses.find(row => row.id === el.dataset.assign).group_id || "");
+  }
+  async function reload() { data = await api("/api/admin"); render(); }
+  try { await reload(); }
+  catch (error) {
+    message("admin-status",error.message);
+    container.innerHTML = '<p class="muted">Hãy mở tệp trong trình duyệt có hỗ trợ bộ nhớ cục bộ.</p>';
+    return;
+  }
+  container.addEventListener("input", event => {
+    if (event.target.dataset.filter) {
+      filters[event.target.dataset.filter] = event.target.value;
+      renderList();
+    }
+  });
+  container.addEventListener("change", async event => {
+    const id = event.target.dataset.assign;
+    if (!id) return;
+    const row = data.responses.find(item => item.id === id);
+    event.target.disabled = true;
+    try {
+      await api("/api/assign","POST",{id,group_id:event.target.value});
+      await reload();
+      message("admin-status","Đã cập nhật nhóm.",true);
+    } catch (error) {
+      event.target.disabled = false;
+      event.target.value = row.group_id || "";
+      message("admin-status",error.message);
+    }
+  });
+  container.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!event.target.matches("[data-group-form]")) return;
+    const button = event.submitter;
+    button.disabled = true;
+    try {
+      await api("/api/group","POST",{...Object.fromEntries(new FormData(event.target)),id:event.target.dataset.id || ""});
+      await reload();
+      message("admin-status","Đã lưu nhóm.",true);
+    } catch (error) { message("admin-status",error.message); }
+    finally { button.disabled = false; }
+  });
+  container.addEventListener("click", async event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const {copy,notify} = button.dataset;
+    if (copy) {
+      const group = data.groups.find(item => item.id === copy);
+      const draft = container.querySelector('[data-draft="' + copy + '"]');
+      const text = "Chào bạn, StudyMate đã xếp bạn vào nhóm " + group.name + ".\nLịch học: " + group.meeting + " (giờ Việt Nam).\nGoogle Meet: " + group.meet_url + "\nBạn nhắn lại để xác nhận nhé!";
+      draft.hidden = false;
+      draft.querySelector("textarea").value = text;
+      try { await navigator.clipboard.writeText(text); message("admin-status","Đã sao chép lời mời. Bạn có thể dán vào Zalo.",true); }
+      catch { draft.querySelector("textarea").select(); message("admin-status","Chọn và sao chép nội dung trong ô tin nhắn."); }
+    }
+    if (notify) {
+      const row = data.responses.find(item => item.id === notify);
+      button.disabled = true;
+      try {
+        await api("/api/notified","POST",{id:notify,notified:!row.notified});
+        await reload();
+        message("admin-status","Đã cập nhật trạng thái liên hệ.",true);
+      } catch (error) { message("admin-status",error.message); }
+      finally { button.disabled = false; }
+    }
+    if (button.id === "download") {
+      const lines = [["Mã","Thời điểm UTC", ...questions.map(q=>q[0]),"Tham gia","Môn","Giờ","Mục tiêu","Nhu cầu"],
+        ...data.responses.map(row=>[row.id,row.created,...row.answers.map(values=>values.join(" / ")),row.person?"Có":"Không",row.subject,row.slots.join(" / "),row.goal,row.note])];
+      const csv = lines.map(line=>line.map(value=>'"'+String(value??"").replace(/^[\s]*[=+\-@\t\r\n]/,"'$&").replaceAll('"','""')+'"').join(",")).join("\r\n");
+      const url = URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));
+      const link = document.createElement("a"); link.href = url; link.download = "studymate-khao-sat.csv"; link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    }
+  });
+}
+
+</script>
+</html>
